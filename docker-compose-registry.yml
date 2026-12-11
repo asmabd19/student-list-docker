@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  registry:
+    image: registry:2
+    container_name: registry
+    ports:
+      - "5000:5000"
+    networks:
+      - registry_network
+
+  registry-ui:
+    image: joxit/docker-registry-ui:static
+    container_name: registry_ui
+    depends_on:
+      - registry
+    ports:
+      - "8080:80"
+    environment:
+      - NGINX_PROXY_PASS_URL=http://registry:5000
+      - DELETE_IMAGES=true
+    networks:
+      - registry_network
+
+networks:
+  registry_network:
+    driver: bridge

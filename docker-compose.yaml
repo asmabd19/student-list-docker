@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  api:
+    image: api-pozos:1
+    container_name: api_pozos
+    volumes:
+      - ./simple_api/:/data/
+    networks:
+      - pozos_network
+
+  webapp:
+    image: php:apache
+    container_name: webapp_pozos
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+    environment:
+      - USERNAME=toto
+      - PASSWORD=python
+    volumes:
+      - ./website/:/var/www/html
+    networks:
+      - pozos_network
+
+networks:
+  pozos_network:
+    name: pozos_network
+    driver: bridge
